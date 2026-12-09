@@ -1,0 +1,6 @@
+[29-Sep-2026 12:54:06 Europe/Moscow] PHP Fatal error:  Uncaught TypeError: Return value of logVisit() must be an instance of void, none returned in /home/a/alexentz/rosnougift/public_html/logger.php:48
+Stack trace:
+#0 /home/a/alexentz/rosnougift/public_html/logger.php(51): logVisit()
+#1 /home/a/alexentz/rosnougift/public_html/index2.php(8): require_once('/home/a/alexent...')
+#2 {main}
+  thrown in /home/a/alexentz/rosnougift/public_html/logger.php on line 48

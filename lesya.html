@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Для Вредины и Бандита ❤️</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎩</text></svg>">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Cormorant+Garamond:wght@300;400;500&family=Great+Vibes&family=Montserrat:wght@300;400&display=swap');
+
+        :root {
+            --bg-deep: #030101;
+            --gold: #b8860b;
+            --gold-light: #d4a843;
+            --gold-pale: #c0a060;
+            --burgundy: #5a1010;
+            --burgundy-deep: #2d0808;
+            --cream: #e5d8c4;
+            --cream-dark: #bfae95;
+            --text-dim: #8b7b6b;
+            --text-faint: #4a3a2a;
+            --border-subtle: #221515;
+            --card-bg: rgba(10, 5, 5, 0.9);
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', 'Georgia', serif;
+            background: var(--bg-deep);
+            color: var(--cream);
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ===== ДЫМ (ОБЩИЙ) ===== */
+        .smoke-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .smoke-layer {
+            position: absolute;
+            bottom: -10%;
+            left: -20%;
+            width: 140%;
+            height: 55%;
+            background: radial-gradient(ellipse at center, rgba(160, 140, 110, 0.22) 0%, rgba(120, 100, 70, 0.08) 35%, transparent 65%);
+            animation: driftSlow 15s infinite ease-in-out;
+            opacity: 0;
+        }
+        .smoke-layer:nth-child(1) { animation-delay: 0s; animation-duration: 17s; }
+        .smoke-layer:nth-child(2) { animation-delay: -6s; animation-duration: 19s; }
+        .smoke-layer:nth-child(3) { animation-delay: -11s; animation-duration: 21s; }
+        @keyframes driftSlow {
+            0% { transform: translateX(-5%) translateY(5%); opacity: 0; }
+            25% { opacity: 0.5; }
+            50% { opacity: 0.3; transform: translateX(5%) translateY(-3%); }
+            75% { opacity: 0.4; }
+            100% { opacity: 0; transform: translateX(8%) translateY(-6%); }
+        }
+        .smoke-puff {
+            position: absolute;
+            bottom: 0;
+            width: 280px;
+            height: 280px;
+            background: radial-gradient(circle, rgba(160, 140, 110, 0.25) 0%, rgba(120, 100, 70, 0.08) 30%, transparent 60%);
+            border-radius: 50%;
+            opacity: 0;
+            animation: puffAppear 6s infinite ease-in-out;
+        }
+        @keyframes puffAppear {
+            0% { opacity: 0; transform: translateY(15px) scale(0.5); }
+            30% { opacity: 0.4; transform: translateY(-15px) scale(1.4); }
+            60% { opacity: 0.15; transform: translateY(-40px) scale(2.2); }
+            100% { opacity: 0; transform: translateY(-80px) scale(3); }
+        }
+
+        /* ===== ВХОД ===== */
+        #login-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-deep);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        #login-screen .smoke-container {
+            z-index: 1;
+        }
+        #login-screen .smoke-container .smoke-layer {
+            background: radial-gradient(ellipse at center, rgba(180, 150, 110, 0.30) 0%, rgba(120, 90, 60, 0.15) 40%, transparent 70%);
+        }
+        #login-screen .smoke-container .smoke-puff {
+            background: radial-gradient(circle, rgba(180, 150, 110, 0.35) 0%, rgba(120, 90, 60, 0.15) 30%, transparent 60%);
+        }
+        #login-screen::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, rgba(60, 20, 5, 0.15) 0%, transparent 65%);
+            z-index: 1;
+        }
+        #login-screen.hidden { display: none; }
+        .login-content {
+            position: relative;
+            z-index: 3;
+            text-align: center;
+            padding: 50px 30px;
+            max-width: 420px;
+            width: 90%;
+        }
+        .login-crest {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.6em;
+            color: var(--gold);
+            margin-bottom: 55px;
+            opacity: 0.8;
+            letter-spacing: 5px;
+            animation: fadeIn 1.8s ease;
+            text-shadow: 0 0 30px rgba(184, 134, 11, 0.2);
+        }
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(-30px); }
+            100% { opacity: 0.8; transform: translateY(0); }
+        }
+        .login-quote {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.05em;
+            color: var(--gold-pale);
+            font-style: italic;
+            margin: 30px 0;
+            letter-spacing: 2px;
+            font-weight: 300;
+            line-height: 1.5;
+        }
+        .login-quote .cig {
+            font-size: 0.7em;
+            margin-left: 10px;
+            opacity: 0.4;
+            display: inline-block;
+            animation: puffCig 3.5s infinite;
+        }
+        @keyframes puffCig {
+            0%,100% { opacity: 0.2; transform: translateY(0); }
+            50% { opacity: 0.5; transform: translateY(-5px); }
+        }
+        .login-input {
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid var(--text-faint);
+            color: var(--cream-dark);
+            font-size: 0.95em;
+            font-family: 'Montserrat', sans-serif;
+            text-align: center;
+            padding: 16px 0;
+            width: 230px;
+            letter-spacing: 8px;
+            margin: 35px auto;
+            outline: none;
+            transition: 0.6s;
+            display: block;
+            font-weight: 300;
+        }
+        .login-input:focus {
+            border-bottom-color: var(--gold);
+            color: var(--cream);
+        }
+        .login-input::placeholder {
+            color: var(--text-faint);
+            letter-spacing: 5px;
+            font-size: 0.85em;
+        }
+        .login-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-dim);
+            padding: 14px 32px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.7em;
+            cursor: pointer;
+            letter-spacing: 10px;
+            margin-top: 20px;
+            transition: 0.6s;
+            font-weight: 400;
+            text-transform: uppercase;
+            position: relative;
+        }
+        .login-btn::after {
+            content: '';
+            position: absolute;
+            bottom: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 1px;
+            background: var(--gold);
+            transition: 0.6s;
+        }
+        .login-btn:hover {
+            color: var(--gold-light);
+        }
+        .login-btn:hover::after {
+            width: 60%;
+        }
+        .login-error {
+            color: var(--burgundy);
+            font-style: italic;
+            margin-top: 30px;
+            display: none;
+            font-size: 0.8em;
+            font-family: 'Cormorant Garamond', serif;
+            letter-spacing: 1px;
+        }
+
+        /* ===== ГЛАВНАЯ ===== */
+        #main-content {
+            display: none;
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            padding: 30px 16px 100px;
+            /* Фоновое изображение из папки img */
+            background-image: url('img/main.jfif');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        /* Затемнение для читаемости */
+        #main-content::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(3, 1, 1, 0.7);
+            z-index: 0;
+            pointer-events: none;
+        }
+        #main-content.active { display: block; }
+        .main-inner {
+            position: relative;
+            z-index: 1;
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        .hero-section { text-align: center; margin-bottom: 40px; padding-top: 20px; }
+        .main-title {
+            font-family: 'Playfair Display', serif; font-size: 2.6em; color: var(--cream);
+            font-weight: 600; letter-spacing: 4px; line-height: 1.2; margin-bottom: 15px;
+            text-shadow: 2px 2px 20px rgba(0,0,0,0.8);
+        }
+        .main-title .heart { color: var(--burgundy); font-size: 0.75em; }
+        .main-quote {
+            font-family: 'Playfair Display', serif; font-size: 1.3em; color: var(--gold-light);
+            font-style: italic; letter-spacing: 2px; margin-bottom: 5px; font-weight: 600;
+        }
+        .quote-author { color: var(--text-dim); font-size: 0.7em; letter-spacing: 4px; font-family: 'Montserrat', sans-serif; font-weight: 300; text-transform: uppercase; margin-bottom: 30px; }
+
+        /* Табло времени */
+        .time-board {
+            display: flex; justify-content: center; align-items: center; gap: 12px; margin-bottom: 35px;
+            font-family: 'Montserrat', sans-serif; color: var(--cream); font-size: 1.1em;
+            letter-spacing: 2px; font-weight: 300;
+        }
+        .time-board .time { font-size: 1.6em; font-weight: 400; color: #fff; letter-spacing: 3px; }
+        .time-board .divider { width: 1px; height: 20px; background: var(--border-subtle); }
+        .time-board .date { color: var(--text-dim); font-size: 0.8em; }
+
+        /* Карточки */
+        .cards-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+        .category-card {
+            position: relative; background-size: cover; background-position: center;
+            border-radius: 14px; height: 150px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+            cursor: pointer; overflow: hidden; border: 1px solid var(--border-subtle);
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1.2); padding-bottom: 12px;
+        }
+        .category-card:hover { box-shadow: 0 0 45px rgba(90, 16, 16, 0.5); border-color: var(--burgundy); transform: translateY(-4px); }
+        .category-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(transparent 10%, rgba(3,1,1,0.95)); z-index: 1; }
+        .category-card-label {
+            position: relative; z-index: 2; color: var(--cream); font-size: 0.9em;
+            letter-spacing: 2px; font-family: 'Cormorant Garamond', serif; font-weight: 500; text-align: center;
+        }
+        .category-card-hint {
+            position: relative; z-index: 2; color: var(--gold-pale); font-size: 0.55em;
+            letter-spacing: 1px; font-family: 'Montserrat', sans-serif; font-weight: 300;
+            text-align: center; margin-top: 2px; opacity: 0.7; font-style: italic;
+        }
+        .soon-badge {
+            position: absolute; top: 8px; right: 8px; z-index: 3; background: var(--burgundy); color: #fff;
+            border-radius: 50%; width: 20px; height: 20px; display: none; align-items: center; justify-content: center;
+            font-size: 0.55em; animation: pulse 1.2s infinite; box-shadow: 0 0 8px rgba(90,16,16,0.5);
+        }
+        .soon-badge.show { display: flex; }
+        @keyframes pulse { 50% { transform: scale(1.2); } }
+
+        /* Рандомайзер */
+        .random-card {
+            background: var(--card-bg); border: 1px solid var(--border-subtle); border-radius: 14px;
+            height: 150px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+            cursor: pointer; transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1.2); text-align: center;
+        }
+        .random-card:hover { box-shadow: 0 0 45px rgba(90, 16, 16, 0.5); border-color: var(--burgundy); }
+        .random-card .dice { font-size: 2.2em; margin-bottom: 4px; }
+        .random-card h3 { color: var(--gold); font-size: 0.8em; letter-spacing: 3px; font-family: 'Playfair Display', serif; font-weight: 400; }
+        .random-card .random-result { font-size: 0.7em; color: var(--gold-pale); font-style: italic; margin-top: 4px; min-height: 18px; }
+
+        /* Календарик внизу */
+        .calendar-strip {
+            margin-top: 35px; background: var(--card-bg); border: 1px solid var(--border-subtle);
+            border-radius: 12px; padding: 15px; display: flex; justify-content: center; gap: 8px;
+            flex-wrap: wrap;
+        }
+        .calendar-strip .day-cell {
+            width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; font-size: 0.7em; color: var(--cream-dark); font-family: 'Cormorant Garamond', serif;
+        }
+        .calendar-strip .day-cell.weekend { color: #b84444; }
+        .calendar-strip .day-cell.today { border: 2px solid var(--gold); color: #fff; font-weight: bold; box-shadow: 0 0 8px rgba(184,134,11,0.3); }
+        .calendar-strip .month-label { width: 100%; text-align: center; color: var(--gold-pale); font-size: 0.65em; letter-spacing: 3px; margin-bottom: 5px; font-family: 'Montserrat', sans-serif; }
+
+        .logout-btn {
+            position: fixed; bottom: 15px; left: 50%; transform: translateX(-50%); z-index: 20;
+            background: rgba(3, 1, 1, 0.5); border: 1px solid var(--border-subtle);
+            color: var(--text-faint); font-size: 0.5em; padding: 4px 10px;
+            cursor: pointer; border-radius: 8px; letter-spacing: 2px; transition: 0.4s;
+            font-family: 'Montserrat', sans-serif; font-weight: 300; text-transform: uppercase;
+        }
+        .logout-btn:hover { background: rgba(15, 3, 3, 0.6); color: var(--cream-dark); border-color: var(--burgundy); }
+
+        /* Страницы категорий */
+        .category-page { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-size: cover; background-position: center; z-index: 100; overflow-y: auto; }
+        .category-page.active { display: block; }
+        .category-page::before { content: ''; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(2,0,0,0.88); z-index: 0; }
+        .category-inner { position: relative; z-index: 1; max-width: 650px; margin: 0 auto; padding: 25px; }
+        .back-btn { background: transparent; color: var(--gold-pale); border: 1px solid var(--border-subtle); padding: 10px 22px; font-family: 'Montserrat', sans-serif; font-size: 0.65em; cursor: pointer; border-radius: 25px; letter-spacing: 3px; margin-bottom: 25px; display: inline-block; text-transform: uppercase; font-weight: 300; transition: 0.3s; }
+        .back-btn:hover { background: rgba(90,16,16,0.2); border-color: var(--burgundy); color: var(--cream); }
+        .card { background: var(--card-bg); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 22px; margin: 18px 0; }
+        h2 { color: var(--gold); letter-spacing: 4px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 12px; margin-bottom: 18px; font-family: 'Playfair Display', serif; font-weight: 400; font-size: 1.3em; }
+        ul { list-style: none; padding: 0; }
+        li { padding: 14px 0; border-bottom: 1px dashed var(--border-subtle); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; animation: smokeIn 0.5s ease forwards; font-family: 'Cormorant Garamond', serif; font-size: 1em; }
+        @keyframes smokeIn { 0% { opacity: 0; transform: translateX(-20px); filter: blur(5px); } 100% { opacity: 1; transform: translateX(0); filter: blur(0); } }
+        .detail-badge { background: rgba(90,16,16,0.2); border: 1px solid var(--burgundy); border-radius: 20px; padding: 5px 14px; font-size: 0.7em; cursor: pointer; color: var(--gold-pale); letter-spacing: 1px; transition: 0.3s; }
+        .detail-badge:hover { background: rgba(90,16,16,0.4); color: var(--cream); }
+        .item-details { background: rgba(6, 2, 2, 0.8); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 16px; margin: 10px 0; display: none; }
+        .item-details.open { display: block; animation: fadeIn 0.3s ease; }
+        button { background: var(--burgundy-deep); color: var(--cream-dark); border: 1px solid var(--burgundy); padding: 10px 22px; margin: 6px 3px; font-family: 'Montserrat', sans-serif; font-size: 0.65em; cursor: pointer; border-radius: 25px; letter-spacing: 2px; transition: 0.3s; text-transform: uppercase; font-weight: 300; }
+        button:hover { background: var(--burgundy); color: #fff; box-shadow: 0 0 20px rgba(90,16,16,0.4); }
+        input, textarea { background: rgba(3,1,1,0.6); border: 1px solid var(--border-subtle); color: var(--cream); padding: 12px; font-family: 'Cormorant Garamond', serif; border-radius: 8px; font-size: 0.95em; width: 100%; margin: 5px 0; }
+        input:focus, textarea:focus { outline: none; border-color: var(--gold); }
+
+        .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; margin-top: 18px; }
+        .calendar-day { background: rgba(3,1,1,0.5); padding: 12px; border-radius: 8px; font-size: 0.85em; cursor: pointer; transition: 0.2s; font-family: 'Cormorant Garamond', serif; border: 1px solid transparent; }
+        .calendar-day:hover { background: rgba(15,3,3,0.6); border-color: var(--border-subtle); }
+        .calendar-day.period { background: #5c1a3a; color: #f0c0d0; border-color: #8b3a5c; }
+        .calendar-day.ovulation { background: #1a4a4a; color: #b0e0e0; border-color: #2a6b6b; }
+        .calendar-day.today { border: 2px solid var(--gold); font-weight: bold; box-shadow: 0 0 10px rgba(184,134,11,0.3); }
+
+        .music-toggle { position: fixed; top: 18px; right: 18px; z-index: 20; background: rgba(3,1,1,0.5); border: 1px solid var(--border-subtle); border-radius: 50%; width: 38px; height: 38px; font-size: 0.9em; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--gold-pale); transition: 0.3s; }
+        .music-toggle:hover { border-color: var(--gold); color: var(--gold-light); }
+        .idle-message { position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%); z-index: 20; background: var(--card-bg); border: 1px solid var(--border-subtle); padding: 10px 22px; border-radius: 25px; color: var(--gold-pale); font-style: italic; display: none; font-family: 'Cormorant Garamond', serif; font-size: 0.85em; }
+    </style>
+</head>
+<body>
+    <!-- Основной дым (для фона) -->
+    <div class="smoke-container" id="global-smoke">
+        <div class="smoke-layer"></div><div class="smoke-layer"></div><div class="smoke-layer"></div>
+    </div>
+
+    <!-- ВХОД -->
+    <div id="login-screen">
+        <!-- Дым на экране входа -->
+        <div class="smoke-container">
+            <div class="smoke-layer"></div><div class="smoke-layer"></div><div class="smoke-layer"></div>
+            <div class="smoke-puff" style="left:10%;animation-delay:0s;"></div>
+            <div class="smoke-puff" style="left:50%;animation-delay:3s;"></div>
+            <div class="smoke-puff" style="left:80%;animation-delay:5s;"></div>
+            <div class="smoke-puff" style="left:30%;animation-delay:7s;"></div>
+        </div>
+        <div class="login-content">
+            <div class="login-crest">Shelby & Co.</div>
+            <div class="login-quote">«Твоё любимое прозвище для меня?»<span class="cig">🚬</span></div>
+            <input type="password" class="login-input" id="pass-input" placeholder="········">
+            <button class="login-btn" onclick="checkPass()">Войти</button>
+            <p class="login-error" id="login-error">«Ты ошибся дверью, приятель.»</p>
+        </div>
+    </div>
+
+    <!-- ГЛАВНАЯ -->
+    <div id="main-content">
+        <div class="main-inner">
+            <div class="hero-section">
+                <h1 class="main-title">Для Вредины и Бандита <span class="heart">♥️</span></h1>
+                <p class="main-quote">«Когда на тебя давит весь мир — встань и покажи, из чего ты сделан.»</p>
+                <p class="quote-author">— Tommy Shelby</p>
+            </div>
+
+            <!-- Табло времени -->
+            <div class="time-board">
+                <span class="time" id="live-time">00:00</span>
+                <span class="divider"></span>
+                <span class="date" id="live-date">01.01.2026</span>
+            </div>
+
+            <div class="cards-grid" id="cards-grid"></div>
+
+            <!-- Календарная полоска -->
+            <div class="calendar-strip" id="calendar-strip">
+                <div class="month-label" id="month-label">Июнь 2026</div>
+            </div>
+        </div>
+
+        <button class="logout-btn" onclick="logout()">Выход</button>
+        <div class="idle-message" id="idle-message"></div>
+        <button class="music-toggle" id="music-toggle" onclick="toggleMusic()">🔊</button>
+    </div>
+
+    <div id="category-pages"></div>
+    <audio id="bg-music" loop preload="auto"></audio>
+
+    <script>
+        const SECRET = 'Draiv';
+        const NAMES = ['Где покушать','Где погулять','Чем заняться дома','Куда сходить','Что посмотреть вместе','Важные даты','Женский календарь'];
+        const HINTS = [
+            'Не забудь, она любит уютные ужины',
+            'Вечерний воздух творит чудеса',
+            'Иногда лучший вечер — это пледик и ты',
+            'Выход в свет — это ваша традиция',
+            'Запаситесь вкусняшками перед просмотром',
+            'Смотри, не пропусти важный день',
+            'Будь нежнее в эти дни'
+        ];
+        const BG = [
+            'https://images.unsplash.com/photo-1470337458703-46ad1756a187?w=600',
+            'https://images.unsplash.com/photo-1444723121867-7a241cacace9?w=600',
+            'https://images.unsplash.com/photo-1484154218962-a197022b5858?w=600',
+            'https://images.unsplash.com/photo-1517457373958-b7bdd4587205?w=600',
+            'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=600',
+            'https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=600',
+            'https://images.unsplash.com/photo-1490750967868-88aa4f44baee?w=600'
+        ];
+        const TRACKS = {
+            'main': 'https://ia802905.us.archive.org/25/items/NickCaveRedRightHand/Nick%20Cave%20-%20Red%20Right%20Hand.mp3',
+            'Где покушать': 'https://ia800905.us.archive.org/19/items/KorolIShutLesnik/Korol%20i%20Shut%20-%20Lesnik.mp3'
+        };
+        const IDLE = ['«Чего ждёшь, приятель? Выбирай уже.»','«Не заставляй меня ждать.»','«Думай быстрее, время — деньги.»'];
+
+        let categories = {};
+        NAMES.forEach(n => { categories[n] = { items: [], details: {} }; });
+        let dates = [];
+        let cycleStart = null;
+        let cycleMarks = {};
+
+        function init() {
+            loadData();
+            createSmokePuffs('global-smoke');
+            setupIdle();
+            updateTimeBoard(); setInterval(updateTimeBoard, 1000);
+            renderCalendarStrip();
+            renderCards();
+            createPages();
+        }
+
+        function createSmokePuffs(containerId) {
+            const c = document.getElementById(containerId);
+            if (!c) return;
+            for (let i=0; i<6; i++) {
+                const p = document.createElement('div'); p.className = 'smoke-puff';
+                p.style.left = Math.random()*80+'%';
+                p.style.animationDelay = Math.random()*6+'s';
+                p.style.animationDuration = (5+Math.random()*7)+'s';
+                c.appendChild(p);
+            }
+        }
+
+        function updateTimeBoard() {
+            const now = new Date();
+            document.getElementById('live-time').textContent = String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+            document.getElementById('live-date').textContent = String(now.getDate()).padStart(2,'0')+'.'+String(now.getMonth()+1).padStart(2,'0')+'.'+now.getFullYear();
+        }
+
+        function renderCalendarStrip() {
+            const today = new Date();
+            const year = today.getFullYear(), month = today.getMonth();
+            const months = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+            document.getElementById('month-label').textContent = months[month] + ' ' + year;
+            const strip = document.getElementById('calendar-strip');
+            strip.querySelectorAll('.day-cell').forEach(el => el.remove());
+            const daysInMonth = new Date(year, month+1, 0).getDate();
+            for (let d=1; d<=daysInMonth; d++) {
+                const div = document.createElement('div'); div.className = 'day-cell'; div.textContent = d;
+                const dow = new Date(year, month, d).getDay();
+                if (dow===0||dow===6) div.classList.add('weekend');
+                if (d===today.getDate()) div.classList.add('today');
+                strip.appendChild(div);
+            }
+        }
+
+        function renderCards() {
+            const g = document.getElementById('cards-grid'); g.innerHTML = '';
+            const hasSoon = dates.some(d => {
+                const n = new Date(), t = new Date(n.getTime()+3*86400000);
+                return new Date(d.date) <= t && new Date(d.date) >= n;
+            });
+            NAMES.forEach((n,i) => {
+                const c = document.createElement('div'); c.className = 'category-card';
+                c.style.backgroundImage = `url(${BG[i]})`;
+                c.onclick = () => openPage(n);
+                c.innerHTML = `<span class="category-card-label">${n}</span><span class="category-card-hint">${HINTS[i]}</span>`;
+                if (n==='Важные даты' && hasSoon) {
+                    const b = document.createElement('span'); b.className = 'soon-badge show'; b.textContent = '🔔';
+                    c.appendChild(b);
+                }
+                g.appendChild(c);
+            });
+            // Рандомайзер
+            const rCard = document.createElement('div'); rCard.className = 'random-card';
+            rCard.onclick = () => globalRandom();
+            rCard.innerHTML = `<div class="dice">🎲</div><h3>Что делаем сегодня?</h3><p class="random-result" id="global-random-result"></p>`;
+            g.appendChild(rCard);
+        }
+
+        function createPages() {
+            const cont = document.getElementById('category-pages');
+            NAMES.forEach((n,i) => {
+                const p = document.createElement('div'); p.className = 'category-page'; p.id = `page-${n}`;
+                p.style.backgroundImage = `url(${BG[i]})`;
+                const hasRandom = !['Важные даты','Женский календарь'].includes(n);
+                p.innerHTML = `<div class="category-inner">
+                    <button class="back-btn" onclick="closePage('${n}')">← Назад</button>
+                    <div class="card"><h2>${n}</h2><ul id="list-${n}"></ul>
+                    ${hasRandom ? `<button onclick="randomCat('${n}')">🎲 Случайный выбор</button><p style="font-size:1em;color:var(--gold-light);margin-top:10px;font-style:italic;" id="random-${n}"></p><br>` : ''}
+                    ${n==='Женский календарь' ? `<div id="cycle-controls"></div><div class="calendar-grid" id="calendar-grid"></div><p id="cycle-message" style="color:var(--gold-pale);margin-top:12px;"></p>` : ''}
+                    ${n!=='Женский календарь' ? `<input type="text" id="input-${n}" placeholder="Добавить..."><button onclick="addItem('${n}')">Добавить</button>` : ''}
+                    </div></div>`;
+                cont.appendChild(p);
+            });
+        }
+
+        function openPage(n) {
+            closeAllPages();
+            document.getElementById(`page-${n}`).classList.add('active');
+            playTrack(n);
+            renderItems(n);
+            document.getElementById('main-content').classList.remove('active');
+            if (n==='Важные даты') renderDates();
+            if (n==='Женский календарь') renderCycleCalendar();
+        }
+        function closePage(n) {
+            document.getElementById(`page-${n}`).classList.remove('active');
+            document.getElementById('main-content').classList.add('active');
+            playTrack('main'); renderCards();
+        }
+        function closeAllPages() { NAMES.forEach(n => document.getElementById(`page-${n}`)?.classList.remove('active')); }
+
+        function renderItems(name) {
+            const l = document.getElementById(`list-${name}`); if (!l) return;
+            l.innerHTML = '';
+            const cat = categories[name];
+            if (!cat.items.length) { l.innerHTML = '<li style="color:var(--text-faint);">Пока пусто...</li>'; return; }
+            cat.items.forEach((item, idx) => {
+                const li = document.createElement('li');
+                const d = cat.details[item] || { text:'', link:'' };
+                li.innerHTML = `<span>${item}</span><span>
+                    <span class="detail-badge" onclick="toggleDet('${name}','${item.replace(/'/g,"\\'")}')">Детали ♥️</span>
+                    <button onclick="delItem('${name}',${idx})" style="font-size:0.6em;padding:4px 10px;">✕</button></span>`;
+                const detDiv = document.createElement('div'); detDiv.className = 'item-details';
+                detDiv.id = `det-${name}-${item.replace(/[^a-zA-Zа-яА-Я0-9]/g,'_')}`;
+                detDiv.innerHTML = `<textarea placeholder="Заметка..." onchange="saveDet('${name}','${item.replace(/'/g,"\\'")}',this.value,null)">${d.text}</textarea>
+                    <input type="text" placeholder="Ссылка..." value="${d.link}" onchange="saveDet('${name}','${item.replace(/'/g,"\\'")}',null,this.value)">`;
+                li.appendChild(detDiv); l.appendChild(li);
+            });
+        }
+
+        function toggleDet(cat, item) { document.getElementById(`det-${cat}-${item.replace(/[^a-zA-Zа-яА-Я0-9]/g,'_')}`)?.classList.toggle('open'); }
+        function saveDet(cat, item, text, link) {
+            if (!categories[cat].details[item]) categories[cat].details[item] = { text:'', link:'' };
+            if (text!==null) categories[cat].details[item].text = text;
+            if (link!==null) categories[cat].details[item].link = link;
+            saveData();
+        }
+        function addItem(cat) {
+            const inp = document.getElementById(`input-${cat}`); if (!inp) return;
+            const t = inp.value.trim();
+            if (t) { categories[cat].items.push(t); categories[cat].details[t] = { text:'', link:'' }; inp.value = ''; saveData(); renderItems(cat); }
+        }
+        function delItem(cat, idx) {
+            const item = categories[cat].items[idx];
+            categories[cat].items.splice(idx, 1); delete categories[cat].details[item];
+            saveData(); renderItems(cat);
+        }
+        function randomCat(cat) {
+            const items = categories[cat].items;
+            const p = document.getElementById(`random-${cat}`); if (!p) return;
+            if (!items.length) { p.textContent = 'Сначала добавь пункты!'; return; }
+            const pick = items[Math.floor(Math.random()*items.length)];
+            const d = categories[cat].details[pick];
+            p.textContent = '→ '+pick+(d&&d.link?' — '+d.link:'');
+        }
+        function globalRandom() {
+            const all = [];
+            NAMES.forEach(n => { if (!['Важные даты','Женский календарь'].includes(n)) categories[n].items.forEach(i => all.push({ n, i })); });
+            const p = document.getElementById('global-random-result');
+            if (!all.length) { p.textContent = 'Добавь пункты в категории!'; return; }
+            const pick = all[Math.floor(Math.random()*all.length)];
+            const d = categories[pick.n].details[pick.i];
+            p.textContent = pick.i+' ('+pick.n+')'+(d&&d.link?' — '+d.link:'');
+        }
+
+        function renderDates() {
+            const l = document.getElementById('list-Важные даты'); if (!l) return;
+            l.innerHTML = '';
+            const now = new Date(), t = new Date(now.getTime()+3*86400000);
+            dates.sort((a,b) => new Date(a.date)-new Date(b.date));
+            dates.forEach((d,i) => {
+                const dt = new Date(d.date);
+                const li = document.createElement('li');
+                li.innerHTML = `<span>${(dt<=t&&dt>=now?'🔔 ':'')}${d.title} — ${dt.toLocaleDateString('ru-RU')}</span><button onclick="delDate(${i})" style="font-size:0.6em;padding:4px 10px;">✕</button>`;
+                l.appendChild(li);
+            });
+            const ad = document.createElement('div'); ad.style.marginTop='15px';
+            ad.innerHTML = `<input type="text" id="date-title-input" placeholder="Событие"><input type="date" id="date-value-input"><button onclick="addDate()">Добавить</button>`;
+            l.parentElement.appendChild(ad);
+        }
+        function addDate() {
+            const ti = document.getElementById('date-title-input')?.value.trim();
+            const dv = document.getElementById('date-value-input')?.value;
+            if (ti&&dv) { dates.push({ title: ti, date: dv }); saveData(); renderDates(); renderCards(); }
+        }
+        function delDate(i) { dates.splice(i,1); saveData(); renderDates(); renderCards(); }
+
+        function renderCycleCalendar() {
+            const g = document.getElementById('calendar-grid'), m = document.getElementById('cycle-message'), ctrl = document.getElementById('cycle-controls');
+            if (!g||!ctrl) return;
+            ctrl.innerHTML = `<label>Начало цикла:</label><input type="date" id="cycle-start" value="${cycleStart?cycleStart.toISOString().split('T')[0]:''}"><button onclick="updateCycle()">Обновить</button>`;
+            g.innerHTML = '';
+            const today = new Date(), month = today.getMonth(), year = today.getFullYear();
+            const daysInMonth = new Date(year, month+1, 0).getDate(), firstDay = new Date(year, month, 1).getDay()||7;
+            ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].forEach(d => {
+                const div = document.createElement('div'); div.className = 'calendar-day'; div.textContent = d; div.style.fontWeight='bold'; div.style.color='var(--gold)'; div.style.cursor='default'; g.appendChild(div);
+            });
+            for (let i=1; i<firstDay; i++) { const div = document.createElement('div'); div.className = 'calendar-day'; div.style.background='transparent'; div.style.cursor='default'; g.appendChild(div); }
+            for (let d=1; d<=daysInMonth; d++) {
+                const date = new Date(year, month, d), key = date.toISOString().split('T')[0];
+                const div = document.createElement('div'); div.className = 'calendar-day'; div.textContent = d;
+                if (date.toDateString()===today.toDateString()) div.classList.add('today');
+                if (cycleMarks[key]==='period') div.classList.add('period');
+                if (cycleMarks[key]==='ovulation') div.classList.add('ovulation');
+                div.onclick = () => {
+                    if (cycleMarks[key]==='period') cycleMarks[key] = 'ovulation';
+                    else if (cycleMarks[key]==='ovulation') delete cycleMarks[key];
+                    else cycleMarks[key] = 'period';
+                    saveData(); renderCycleCalendar();
+                };
+                g.appendChild(div);
+            }
+            if (cycleStart) {
+                const diffT = Math.floor((today-cycleStart)/(86400000)), cdT = ((diffT%28)+28)%28;
+                if (cdT<5) m.textContent = '💕 Будь нежнее, сейчас ей нужно тепло и забота.';
+                else if (cdT>=12&&cdT<=16) m.textContent = '🩵 Дни овуляции.';
+                else m.textContent = '✨ Обычные дни.';
+            }
+        }
+        function updateCycle() { const inp = document.getElementById('cycle-start'); if (!inp?.value) return; cycleStart = new Date(inp.value); saveData(); renderCycleCalendar(); }
+
+        function checkPass() {
+            if (document.getElementById('pass-input').value === SECRET) {
+                document.getElementById('login-screen').classList.add('hidden');
+                document.getElementById('main-content').classList.add('active');
+                playTrack('main'); renderAll();
+            } else { document.getElementById('login-error').style.display = 'block'; }
+        }
+        function logout() {
+            document.getElementById('main-content').classList.remove('active');
+            document.getElementById('login-screen').classList.remove('hidden');
+            document.getElementById('pass-input').value = '';
+            document.getElementById('login-error').style.display = 'none';
+            pauseMusic(); closeAllPages();
+        }
+
+        function playTrack(key) {
+            const a = document.getElementById('bg-music');
+            const src = TRACKS[key] || TRACKS['main'];
+            if (src) { a.src = src; a.play().catch(() => {}); }
+        }
+        function pauseMusic() { document.getElementById('bg-music').pause(); }
+        function toggleMusic() {
+            const a = document.getElementById('bg-music'), b = document.getElementById('music-toggle');
+            if (a.paused) { a.play().catch(()=>{}); b.textContent = '🔊'; } else { a.pause(); b.textContent = '🔇'; }
+        }
+
+        let idleTimer;
+        function setupIdle() {
+            function reset() {
+                clearTimeout(idleTimer);
+                document.getElementById('idle-message').style.display = 'none';
+                idleTimer = setTimeout(() => {
+                    const el = document.getElementById('idle-message');
+                    el.textContent = IDLE[Math.floor(Math.random()*IDLE.length)];
+                    el.style.display = 'block';
+                    setTimeout(() => el.style.display = 'none', 4000);
+                }, 30000);
+            }
+            ['click','touchstart','scroll'].forEach(e => document.addEventListener(e, reset));
+            reset();
+        }
+
+        function renderAll() { renderCards(); }
+        function loadData() {
+            try {
+                const sc = localStorage.getItem('shelby_cat'); if (sc) categories = JSON.parse(sc);
+                const sd = localStorage.getItem('shelby_dates'); if (sd) dates = JSON.parse(sd);
+                const cy = localStorage.getItem('shelby_cycle'); if (cy) cycleStart = new Date(cy);
+                const cm = localStorage.getItem('shelby_marks'); if (cm) cycleMarks = JSON.parse(cm);
+            } catch(e) {}
+            NAMES.forEach(n => { if (!categories[n]) categories[n] = { items:[], details:{} }; if (!categories[n].details) categories[n].details = {}; });
+        }
+        function saveData() {
+            localStorage.setItem('shelby_cat', JSON.stringify(categories));
+            localStorage.setItem('shelby_dates', JSON.stringify(dates));
+            if (cycleStart) localStorage.setItem('shelby_cycle', cycleStart.toISOString());
+            localStorage.setItem('shelby_marks', JSON.stringify(cycleMarks));
+        }
+        init();
+    </script>
+</body>
+</html>
